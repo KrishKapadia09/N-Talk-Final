@@ -1,0 +1,16 @@
+/* Field-level validation styles used by ClientManagementPanel and UserManagementPanel */
+
+.input-invalid {
+  border-color: #dc2626 !important;
+}
+
+.input-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #dc2626;
+}

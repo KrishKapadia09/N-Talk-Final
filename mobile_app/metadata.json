@@ -1,0 +1,6 @@
+{
+  "name": "n-Talk Flutter Mobile",
+  "description": "Enterprise Flutter mobile companion application for n-Talk AI platform, connecting to FastAPI backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

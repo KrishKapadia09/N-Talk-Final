@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Immediately suppress third-party browser extension errors (e.g., MetaMask, injected Web3 providers)
+      (function() {
+        var isExtensionNoise = function(str) {
+          if (!str) return false;
+          var s = String(str).toLowerCase();
+          return s.indexOf('metamask') !== -1 ||
+                 s.indexOf('failed to connect to metamask') !== -1 ||
+                 s.indexOf('ethereum') !== -1 ||
+                 s.indexOf('web3') !== -1 ||
+                 s.indexOf('extension context invalidated') !== -1;
+        };
+
+        window.addEventListener('unhandledrejection', function(event) {
+          var reason = event.reason ? (event.reason.message || event.reason.stack || String(event.reason)) : '';
+          if (isExtensionNoise(reason)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+
+        window.addEventListener('error', function(event) {
+          var msg = event.message || (event.error && event.error.message) || '';
+          if (isExtensionNoise(msg)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+
+        var origConsoleError = console.error;
+        console.error = function() {
+          for (var i = 0; i < arguments.length; i++) {
+            if (isExtensionNoise(arguments[i])) {
+              return;
+            }
+          }
+          origConsoleError.apply(console, arguments);
+        };
+      })();
+    </script>
+    <title>n-Talk AI Mobile</title>
+    <meta name="description" content="n-Talk AI Mobile Flutter & Web Application" />
+    <meta property="og:title" content="n-Talk AI Mobile" />
+    <meta property="og:description" content="n-Talk AI Mobile Flutter & Web Application" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

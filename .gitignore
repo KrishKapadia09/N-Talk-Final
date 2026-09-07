@@ -1,0 +1,143 @@
+# ==============================================================================
+# Git Ignore Configuration for n-Talk Full-Stack AI Platform
+# ==============================================================================
+
+# --- Environment & Secret Variables ---
+*.env
+*.env.*
+!.env.example
+!*.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# --- Backend Uploads, Generated Data & Vector Stores ---
+# Ignore all uploaded files/reports while keeping directory structure
+/data/
+backend/data/documents/*
+!backend/data/documents/.gitkeep
+backend/data/vector_store/*
+!backend/data/vector_store/.gitkeep
+
+# --- Large Archive & Backup Files ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.bak
+*.backup
+
+# --- Python & Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+env/
+
+# --- Node.js & Web Frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
+dist/
+dist-ssr/
+*.local
+
+# --- Flutter & Dart Mobile ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+**/build/
+**/coverage/
+app.*.symbols
+app.*.map.json
+*.apk
+*.aab
+*.ipa
+
+# Android build artifacts
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/.gradle/
+**/android/local.properties
+**/android/**/build/
+
+# iOS build artifacts
+**/ios/Flutter/.last_build_id
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+
+# --- Logs & Runtime Artifacts ---
+logs/
+*.log
+
+# --- Local Databases ---
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Operating System Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --- IDEs & Editors ---
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

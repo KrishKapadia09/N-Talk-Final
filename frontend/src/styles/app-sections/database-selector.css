@@ -1,0 +1,144 @@
+/* Groups the SQL/Chat/Docs mode badge and the database picker together on
+   the left of .msg-bar-meta (which itself is justify-content: space-between,
+   so without this wrapper the picker would get pushed to the far right,
+   away from the badge, instead of sitting right next to it). */
+.msg-bar-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+/* Database picker — sits right next to the SQL mode badge, above the
+   message input. Click-to-open popup, same interaction pattern as a
+   typical AI model selector. Only rendered in SQL mode when the user has
+   2+ assigned databases. */
+.database-selector {
+  position: relative;
+  pointer-events: auto;
+}
+
+.database-selector-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  background: var(--color-surface-alt, var(--color-surface-panel, #f8fafc));
+  color: var(--color-text-secondary, #64748b);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.database-selector-trigger:hover {
+  border-color: var(--color-primary, #d97706);
+  color: var(--color-text, #1e293b);
+}
+
+.database-selector-icon {
+  flex-shrink: 0;
+}
+
+.database-selector-label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.database-selector-chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.database-selector-chevron.open {
+  transform: rotate(180deg);
+}
+
+.database-selector-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 200px;
+  max-width: 280px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 4px;
+  z-index: 20;
+}
+
+.database-selector-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text, #1e293b);
+  text-align: left;
+  cursor: pointer;
+}
+
+.database-selector-option:hover {
+  background: var(--color-surface-alt, #f1f5f9);
+}
+
+.database-selector-option.selected {
+  font-weight: 600;
+  color: var(--color-primary, #d97706);
+}
+
+.database-selector-option-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.database-selector-option-default {
+  font-weight: 400;
+  color: var(--color-text-secondary, #64748b);
+}
+
+/* Multi-database assignment checkboxes — User Management create/edit forms */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.badge-default {
+  font-size: 11px;
+  color: var(--color-primary, #2563eb);
+  font-weight: 600;
+}

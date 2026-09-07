@@ -1,0 +1,15 @@
+# Ignore local environments
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore environment variables
+.env
+.env.example
+
+# Ignore local database and logs files
+data/
+logs/
+
+# Ignore debug/dev scratch scripts (Issue #2)
+scripts/

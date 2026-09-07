@@ -1,0 +1,23 @@
+{
+    "name": "N-Talk",
+    "short_name": "N-Talk",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F97316",
+    "theme_color": "#F97316",
+    "description": "N-Talk Enterprise AI Intelligence Platform",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
